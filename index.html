@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="LUNAR X Ultimate - Digital Universe">
+  <title>LUNAR X | Ultimate Universe</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="background-grid"></div>
+  <div class="scanlines"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon">LX</span>
+      <div>
+        <h1>LUNAR<span> X</span></h1>
+        <small>ULTIMATE DIGITAL UNIVERSE</small>
+      </div>
+    </div>
+
+    <div class="top-status">
+      <span class="status-dot"></span>
+      SYSTEM ONLINE
+    </div>
+
+    <button class="menu-button" id="menuButton">☰</button>
+  </header>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="side-label">MAIN MENU</div>
+
+    <button class="nav-item active" data-page="dashboard">◈ Dashboard</button>
+    <button class="nav-item" data-page="terminal">⌘ Terminal</button>
+    <button class="nav-item" data-page="editor">▣ Code Editor</button>
+    <button class="nav-item" data-page="security">◉ Security Lab</button>
+    <button class="nav-item" data-page="tools">⚙ Tools</button>
+    <button class="nav-item" data-page="notes">▤ Notes</button>
+    <button class="nav-item" data-page="games">♟ Mini Games</button>
+    <button class="nav-item" data-page="settings">⚡ Settings</button>
+
+    <div class="sidebar-bottom">
+      <span class="status-dot"></span>
+      LUNAR CORE v1.0
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <section class="page active" id="dashboard">
+      <div class="welcome">
+        <div>
+          <div class="eyebrow">WELCOME TO YOUR UNIVERSE</div>
+          <h2>COMMAND <span>CENTER</span></h2>
+          <p>Bienvenue dans le centre de contrôle LUNAR X.</p>
+        </div>
+        <div class="clock" id="clock">00:00:00</div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span>STATUS</span>
+          <h3>ONLINE</h3>
+          <small>Core operational</small>
+        </div>
+        <div class="stat-card">
+          <span>MODULES</span>
+          <h3 id="moduleCount">8</h3>
+          <small>Available modules</small>
+        </div>
+        <div class="stat-card">
+          <span>SESSION</span>
+          <h3 id="sessionTime">00:00</h3>
+          <small>Current session</small>
+        </div>
+        <div class="stat-card">
+          <span>VERSION</span>
+          <h3>1.0.0</h3>
+          <small>Ultimate edition</small>
+        </div>
+      </div>
+
+      <div class="section-title">
+        <h3>QUICK ACCESS</h3>
+        <span>SELECT A MODULE</span>
+      </div>
+
+      <div class="module-grid">
+        <button class="module-card" data-open="terminal">
+          <span>⌘</span>
+          <h3>Terminal</h3>
+          <p>Interactive command center</p>
+        </button>
+        <button class="module-card" data-open="editor">
+          <span>▣</span>
+          <h3>Code Editor</h3>
+          <p>Write and preview HTML</p>
+        </button>
+        <button class="module-card" data-open="security">
+          <span>◉</span>
+          <h3>Security Lab</h3>
+          <p>Educational security tools</p>
+        </button>
+        <button class="module-card" data-open="tools">
+          <span>⚙</span>
+          <h3>Tools</h3>
+          <p>Useful digital utilities</p>
+        </button>
+        <button class="module-card" data-open="notes">
+          <span>▤</span>
+          <h3>Notes</h3>
+          <p>Save your ideas locally</p>
+        </button>
+        <button class="module-card" data-open="games">
+          <span>♟</span>
+          <h3>Games</h3>
+          <p>Play inside LUNAR X</p>
+        </button>
+      </div>
+
+      <div class="panel activity">
+        <h3>ACTIVITY LOG</h3>
+        <div id="activityLog"></div>
+      </div>
+    </section>
+
+    <section class="page" id="terminal">
+      <div class="page-heading">
+        <div class="eyebrow">LUNAR CORE</div>
+        <h2>SYSTEM <span>TERMINAL</span></h2>
+        <p>Interactive local command interface.</p>
+      </div>
+
+      <div class="terminal-window">
+        <div class="terminal-head">
+          <span>●</span><span>●</span><span>●</span>
+          <small>LUNAR_TERMINAL</small>
+        </div>
+        <div class="terminal-output" id="terminalOutput">
+          <p>Welcome to LUNAR X Terminal.</p>
+          <p>Type <b>help</b> to see available commands.</p>
+        </div>
+        <form id="terminalForm" class="terminal-input">
+          <label>LUNAR@root:~$</label>
+          <input id="terminalCommand" autocomplete="off" placeholder="Enter command...">
+        </form>
+      </div>
+    </section>
+
+    <section class="page" id="editor">
+      <div class="page-heading">
+        <div class="eyebrow">DEVELOPMENT CENTER</div>
+        <h2>CODE <span>EDITOR</span></h2>
+        <p>Write HTML and preview your creation.</p>
+      </div>
+
+      <div class="editor-panel">
+        <textarea id="codeEditor" spellcheck="false"><h1>Hello LUNAR X!</h1>
+<p>My first project.</p>
+<style>
+body {
+  background: #090909;
+  color: #ff3030;
+  font-family: Arial;
+  text-align: center;
+}
+</style></textarea>
+        <div class="editor-actions">
+          <button class="primary-button" id="runCode">▶ RUN CODE</button>
+          <button class="secondary-button" id="clearCode">CLEAR</button>
+        </div>
+        <iframe id="preview" title="HTML preview" sandbox=""></iframe>
+      </div>
+    </section>
+
+    <section class="page" id="security">
+      <div class="page-heading">
+        <div class="eyebrow">EDUCATIONAL ENVIRONMENT</div>
+        <h2>SECURITY <span>LAB</span></h2>
+        <p>Explore basic digital security concepts.</p>
+      </div>
+
+      <div class="module-grid">
+        <div class="module-card">
+          <span>🔐</span>
+          <h3>Password Generator</h3>
+          <p>Generate random passwords.</p>
+          <button class="secondary-button" id="securityPassword">GENERATE</button>
+          <div id="securityResult" class="result"></div>
+        </div>
+        <div class="module-card">
+          <span>🛡</span>
+          <h3>Security Checklist</h3>
+          <p>Review your digital safety habits.</p>
+          <button class="secondary-button" data-open="tools">OPEN TOOLS</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="tools">
+      <div class="page-heading">
+        <div class="eyebrow">UTILITY CENTER</div>
+        <h2>DIGITAL <span>TOOLS</span></h2>
+      </div>
+
+      <div class="panel">
+        <h3>TEXT ANALYZER</h3>
+        <textarea id="textAnalyzer" placeholder="Write or paste your text..."></textarea>
+        <div class="stats-grid">
+          <div class="stat-card"><span>CHARACTERS</span><h3 id="characters">0</h3></div>
+          <div class="stat-card"><span>WORDS</span><h3 id="words">0</h3></div>
+          <div class="stat-card"><span>LINES</span><h3 id="lines">0</h3></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>RANDOM NUMBER GENERATOR</h3>
+        <input type="number" id="minNumber" value="1" placeholder="Minimum">
+        <input type="number" id="maxNumber" value="100" placeholder="Maximum">
+        <button class="primary-button" id="randomNumber">GENERATE</button>
+        <h2 id="randomResult">---</h2>
+      </div>
+    </section>
+
+    <section class="page" id="notes">
+      <div class="page-heading">
+        <div class="eyebrow">PERSONAL WORKSPACE</div>
+        <h2>MY <span>NOTES</span></h2>
+      </div>
+
+      <div class="panel">
+        <textarea id="notesInput" placeholder="Write your notes here..."></textarea>
+        <button class="primary-button" id="saveNotes">SAVE NOTES</button>
+        <span id="saveStatus"></span>
+      </div>
+    </section>
+
+    <section class="page" id="games">
+      <div class="page-heading">
+        <div class="eyebrow">ENTERTAINMENT CENTER</div>
+        <h2>MINI <span>GAMES</span></h2>
+      </div>
+
+      <div class="panel">
+        <h3>NUMBER GUESSING GAME</h3>
+        <p>Guess a number between 1 and 20.</p>
+        <input type="number" id="guessInput" min="1" max="20" placeholder="Your guess">
+        <button class="primary-button" id="guessButton">TRY</button>
+        <p id="guessResult"></p>
+        <button class="secondary-button" id="resetGame">NEW GAME</button>
+      </div>
+    </section>
+
+    <section class="page" id="settings">
+      <div class="page-heading">
+        <div class="eyebrow">SYSTEM CONFIGURATION</div>
+        <h2>SETTINGS</h2>
+      </div>
+
+      <div class="panel">
+        <h3>INTERFACE</h3>
+        <label>Accent color</label>
+        <input type="color" id="accentColor" value="#ff3030">
+        <button class="secondary-button" id="resetSettings">RESET SETTINGS</button>
+      </div>
+    </section>
+
+    <footer>
+      LUNAR X ULTIMATE © 2026 — ALL SYSTEMS OPERATIONAL
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
